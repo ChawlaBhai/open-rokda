@@ -1,25 +1,51 @@
-<img src="assets/rokda-logo.svg" alt="Rokda" height="72">
+<p align="center"><img src="assets/rokda-logo.svg" alt="Rokda" height="84"></p>
 
-# Open Rokda
+<p align="center"><b>Open Rokda</b> is a money notebook for Android. Type <code>chai 20</code> and it is written down.</p>
 
-A money notebook for Android. Type `chai 20` and it is written down. Everything stays on the phone.
+<p align="center">
+  <a href="https://github.com/ChawlaBhai/open-rokda/actions/workflows/build.yml"><img src="https://github.com/ChawlaBhai/open-rokda/actions/workflows/build.yml/badge.svg?branch=main" alt="Build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-4CC764" alt="Licence: Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white" alt="Android 8 or newer">
+</p>
 
-![Four screens: home, the month view, splitting a dinner three ways, and four entries typed in one line](docs/screens.webp)
+![Typing "chai 40, auto 120 yesterday, rent 15k" and getting three entries with their categories and dates, which then show up in the list](docs/media/hero.webp)
 
-Most expense apps want an account, or want to read your bank messages. This one is a notebook: you write, it adds up. It can't go online, because it doesn't have the internet permission.
+Most expense apps want an account, or want to read your bank messages. This one is a notebook: you write, it adds up. It can't go online, because it doesn't have the internet permission. Everything stays on the phone.
 
-This is the open-source edition of [Rokda](https://getrokda.vercel.app), made to be read, changed and built on.
+<sub>Every picture on this page is the app on an emulator, with sample data and invented people.</sub>
 
-## What it does
+## Type it like a text
 
-- **Type it like a text.** `chai 40, auto 120 yesterday, rent 15k, salary 95k` becomes four entries with categories and dates. It knows `kal`, `parso`, `2 lakh` and `1,50,000`.
-- **One tap for what repeats.** Quick buttons in the app and on a home screen widget.
-- **Splits and udhaar.** Divide a bill by heads or by amounts. One net number per person, part payments, and bad debts that stay on record.
-- **Month view.** Spending by category, limits, repeating payments, and what is safe to spend today. Only your own share of a split counts. The month can start on your payday.
-- **Scan a UPI QR.** The app reads the code, hands it to the payment app you choose, and keeps the entry ready for when you come back. It never pays and never sees a PIN.
+`chai 40, auto 120 yesterday, rent 15k, salary 95k` becomes four entries with categories and dates. It knows `kal`, `parso`, `2 lakh` and `1,50,000`. What repeats gets a button of its own.
+
+## Who owes whom
+
+Divide a bill by heads or by amounts. Rokda keeps one net number per person, part payments, and bad debts that stay on record. Udhaar is the Hindi word for money lent.
+
+![A dinner of 900 rupees, split three ways with Arjun and Meera, and the page that now says each of them owes 300](docs/media/split.webp)
+
+## The month
+
+Spending by category, limits, repeating payments, and what is safe to spend today. Only your own share of a split counts. The month can start on your payday.
+
+![A finger moves along the spending line of December and reads off each day, above the biggest categories](docs/media/month.webp)
+
+## On the home screen
+
+Five widgets and a Quick Settings tile. One tap on a quick button writes the entry without opening the app.
+
+![Home screen widgets: what is safe to spend today, and four quick buttons for chai, auto, food and groceries](docs/media/widgets.webp)
+
+## And also
+
+- **Scan a UPI QR.** The app reads the code, hands it to the payment app you choose, and keeps the entry ready for when you come back. It never pays and never sees a UPI PIN.
 - **Vault.** Card and bank details, encrypted with a key held by the phone and opened with a fingerprint or screen lock.
 - **Backup.** One JSON file with every table and setting, without the vault's numbers. Restore checks the whole file first, then replaces everything or nothing. There is a CSV export too.
-- **Five widgets,** a Quick Settings tile and an optional app lock.
+- **App lock**, if you want one.
+
+## Try it
+
+The finished app is at [getrokda.vercel.app](https://getrokda.vercel.app). This edition is made to be read, changed and built on, and you build it yourself in the next step.
 
 ## Run it
 
@@ -35,7 +61,7 @@ cd open-rokda
 
 On the first screen, **Try sample data** fills the app with made-up entries.
 
-## How the code is laid out
+## How it is built
 
 Kotlin and Jetpack Compose, one module. Everything is under `app/src/main/java/dev/openrokda`.
 
@@ -49,7 +75,15 @@ Kotlin and Jetpack Compose, one module. Everything is under `app/src/main/java/d
 
 Amounts are whole numbers of hundredths (paise, cents), so nothing is rounded. `Store.rev` goes up on every write and the screens read again.
 
-## Add a category
+## Make it yours
+
+- **Name and id:** `applicationId` in `app/build.gradle.kts`, `targetPackage` in `res/xml/shortcuts.xml`, `app_name` in `res/values/strings.xml`. The logo is `logo_wordmark.xml` and `ic_launcher_foreground.xml` in `res/drawable`.
+- **Colours and type:** `ui/Theme.kt`.
+- **First quick buttons and sample data:** `quickItems()` and `addDemo()` in `data/Store.kt`.
+- **Words for income, dates and amounts:** the regular expressions at the top of the parser in `util/Parse.kt`.
+- **Release builds** are unsigned. Add your own `signingConfig`.
+
+### Add a category
 
 Everything is in [`util/Categories.kt`](app/src/main/java/dev/openrokda/util/Categories.kt).
 
@@ -68,7 +102,7 @@ Everything is in [`util/Categories.kt`](app/src/main/java/dev/openrokda/util/Cat
 
 Names are saved with each entry. If you rename a category, older entries show under Other.
 
-## Add a currency
+### Add a currency
 
 Everything is in [`util/Currency.kt`](app/src/main/java/dev/openrokda/util/Currency.kt).
 
@@ -86,19 +120,11 @@ Everything is in [`util/Currency.kt`](app/src/main/java/dev/openrokda/util/Curre
 
 The app holds one currency at a time and does not convert. It expects two decimals. UPI is rupees only, so for another currency take out Scan: the folder `scan/`, its entries in `AndroidManifest.xml` and `res/xml/shortcuts.xml`, and the buttons that call `nav.scan`.
 
-## Make it yours
-
-- **Name and id:** `applicationId` in `app/build.gradle.kts`, `targetPackage` in `res/xml/shortcuts.xml`, `app_name` in `res/values/strings.xml`. The logo is `logo_wordmark.xml` and `ic_launcher_foreground.xml` in `res/drawable`.
-- **Colours and type:** `ui/Theme.kt`.
-- **First quick buttons and sample data:** `quickItems()` and `addDemo()` in `data/Store.kt`.
-- **Words for income, dates and amounts:** the regular expressions at the top of the parser in `util/Parse.kt`.
-- **Release builds** are unsigned. Add your own `signingConfig`.
-
 ## What was tested
 
 - The unit tests pass and the debug app builds.
-- It was used on an Android 15 emulator with the sample data: adding by keypad and by typing, a three-way split, who owes whom, the month view, and removing the sample data while keeping own entries.
-- Scanning a real QR, handing over to a payment app, the vault with a screen lock, and the widgets were not tried there. They need a real phone.
+- It was used on an Android 15 emulator with the sample data: adding by keypad and by typing, a three-way split, who owes whom, the month view, the widgets on the home screen, and removing the sample data while keeping own entries.
+- Scanning a real QR, handing over to a payment app and the vault with a screen lock were not tried there. They need a real phone.
 
 ## What it does not do
 
@@ -107,6 +133,10 @@ The app holds one currency at a time and does not convert. It expects two decima
 - Some UPI apps refuse payments started from another app. Then you pay in that app and write the entry by hand.
 - No spare key for the vault. Remove the app or the screen lock, and the saved numbers are gone.
 - English only, with some Hindi words in the parser.
+
+## Taking part
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the few rules, [docs/GOOD-FIRST-ISSUES.md](docs/GOOD-FIRST-ISSUES.md) has small tasks to start with, and [AGENTS.md](AGENTS.md) is the short map of the code for people and coding agents. Report security problems as [SECURITY.md](SECURITY.md) says.
 
 ## Licence
 
