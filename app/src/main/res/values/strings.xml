@@ -3,4 +3,7 @@
     <string name="scan_label">Scan &amp; Pay</string>
     <string name="add_label">Add expense</string>
     <string name="add_income_label">Add income</string>
+    <string name="widget_actions_label">Scan and add</string>
+    <string name="widget_balance_label">Safe to spend</string>
+    <string name="widget_quick_label">Quick add</string>
 </resources>

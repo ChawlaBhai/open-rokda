@@ -353,13 +353,14 @@ fun InsightsScreen() {
             }
             item {
                 Column(Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Brush.linearGradient(listOf(Color(0xFFB9AFFF), Color(0xFF8F82F5)))).padding(18.dp)) {
-                    Text("✨ This cycle", color = Ink.copy(alpha = 0.6f), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    val before = if (offset == 0) "last cycle" else "the cycle before"
+                    Text(if (offset == 0) "✨ This cycle" else "✨ $label", color = Ink.copy(alpha = 0.6f), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text(when {
                         pct == null && top == null -> "Nothing to compare yet. Add a few expenses and I'll start spotting patterns."
-                        pct == null -> "${top!!.first} leads your spending so far."
-                        pct > 0 -> "You've spent $pct% more than the same days last cycle."
-                        pct < 0 -> "You've spent ${-pct}% less than the same days last cycle. Nice."
-                        else -> "Spending is flat versus the same days last cycle."
+                        pct == null -> "${top!!.first} ${if (offset == 0) "leads your spending so far" else "led your spending"}."
+                        pct > 0 -> "You've spent $pct% more than the same days $before."
+                        pct < 0 -> "You've spent ${-pct}% less than the same days $before. Nice."
+                        else -> "Spending is flat versus the same days $before."
                     }, color = Ink, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, modifier = Modifier.padding(top = 6.dp))
                     if (top != null && st.spend > 0 && !hidden) Text("${catOf(top.first).emoji} ${top.first} is your biggest: ${money(top.second)} (${(top.second * 100 / st.spend)}%)", color = Ink.copy(alpha = 0.75f), fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
                 }
@@ -380,7 +381,7 @@ fun InsightsScreen() {
                 val budgets = Store.budgets()
                 if (budgets.isNotEmpty()) item {
                     Column(Modifier.padding(horizontal = 20.dp, vertical = 6.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(rc.chip).padding(16.dp)) {
-                        Text("🎯 Budgets this cycle", color = rc.onBg, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, modifier = Modifier.padding(bottom = 8.dp))
+                        Text(if (offset == 0) "🎯 Budgets this cycle" else "🎯 Budgets", color = rc.onBg, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, modifier = Modifier.padding(bottom = 8.dp))
                         budgets.forEach { (name, limit) ->
                             val spent = st.byCat.firstOrNull { it.first == name }?.second ?: 0L
                             val frac = (spent.toFloat() / limit).coerceAtLeast(0f)

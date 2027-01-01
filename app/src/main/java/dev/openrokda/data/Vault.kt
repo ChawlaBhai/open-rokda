@@ -28,7 +28,7 @@ import javax.crypto.spec.GCMParameterSpec
 /**
  * Card numbers, CVVs and bank account numbers are encrypted with an AES-256-GCM key that lives in the Android Keystore
  * (hardware-backed where the phone has it) and can only be used within [VALID_SECONDS] of a fingerprint / face / screen-lock unlock.
- * Nothing here ever stores a PIN or UPI PIN.
+ * It never asks for a UPI PIN.
  */
 object Vault {
     private const val ALIAS = "rokda_vault_v1"
