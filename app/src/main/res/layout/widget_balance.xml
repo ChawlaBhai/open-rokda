@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/bg_widget_dark" android:padding="16dp">
+    <TextView android:id="@+id/w_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="SAFE TO SPEND TODAY" android:textColor="#8A8A90" android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.08"/>
+    <TextView android:id="@+id/w_amount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="0" android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/w_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="" android:textColor="#4CC764" android:textSize="12sp"/>
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal">
+        <TextView android:id="@+id/w_scan" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.4"
+            android:background="@drawable/bg_chip_green" android:gravity="center" android:text="Scan &amp; Pay"
+            android:textColor="#0A0A0B" android:textStyle="bold" android:textSize="15sp"/>
+        <TextView android:id="@+id/w_add" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="8dp" android:background="@drawable/bg_chip" android:gravity="center" android:text="+ Add"
+            android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="15sp"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="scan" android:enabled="true" android:icon="@drawable/ic_scan_icon"
+        android:shortcutShortLabel="@string/scan_label" android:shortcutLongLabel="@string/scan_label">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="dev.openrokda" android:targetClass="dev.openrokda.scan.ScanActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="add" android:enabled="true" android:icon="@drawable/ic_add_icon"
+        android:shortcutShortLabel="@string/add_label" android:shortcutLongLabel="@string/add_label">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="dev.openrokda" android:targetClass="dev.openrokda.MainActivity">
+            <extra android:name="open" android:value="add"/></intent>
+    </shortcut>
+    <shortcut android:shortcutId="income" android:enabled="true" android:icon="@drawable/ic_add_icon"
+        android:shortcutShortLabel="@string/add_income_label" android:shortcutLongLabel="@string/add_income_label">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="dev.openrokda" android:targetClass="dev.openrokda.MainActivity">
+            <extra android:name="open" android:value="income"/></intent>
+    </shortcut>
+</shortcuts>
