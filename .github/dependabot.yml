@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # No routine version updates for the app's libraries: only security updates come by themselves.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,30 @@
+name: Something is broken
+description: A crash, a wrong number, a button that does nothing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Please use invented names and amounts.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: "1. Open ...\n2. Tap ..."
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: e.g. Galaxy S22, Android 15
+    validations:
+      required: true
+  - type: input
+    id: extra
+    attributes:
+      label: What you typed or tapped
+      placeholder: 'e.g. "chai 40, auto 120 yesterday"'
